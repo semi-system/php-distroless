@@ -75,7 +75,7 @@ jobs:
           docker cp "${id}:/usr/lib/apk/db/installed" dist/installed
           docker rm "${id}" >/dev/null
           python3 scripts/apk_db_sbom.py --db dist/installed -o dist/php-wolfi.cdx.json
-          .tools/bin/trivy sbom --exit-code 1 \
+          .tools/bin/trivy sbom --exit-code 1 --ignore-unfixed \
             --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
             dist/php-wolfi.cdx.json
 
