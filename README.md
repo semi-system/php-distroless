@@ -8,10 +8,10 @@ runtime and are gated by Trivy.
 
 | PHP | Status on 24 October 2026 | CLI image | FPM image |
 |---|---|---|---|
-| 8.5 | Active support | `ghcr.io/morningstar-sudo/php-distroless-8.5-cli:latest` | `ghcr.io/morningstar-sudo/php-distroless-8.5-fpm:latest` |
-| 8.4 | Active support | `ghcr.io/morningstar-sudo/php-distroless-8.4-cli:latest` | `ghcr.io/morningstar-sudo/php-distroless-8.4-fpm:latest` |
-| 8.3 | Security fixes | `ghcr.io/morningstar-sudo/php-distroless-8.3-cli:latest` | `ghcr.io/morningstar-sudo/php-distroless-8.3-fpm:latest` |
-| 8.2 | Security fixes until 31 December 2026 | `ghcr.io/morningstar-sudo/php-distroless-8.2-cli:latest` | `ghcr.io/morningstar-sudo/php-distroless-8.2-fpm:latest` |
+| 8.5 | Active support | `ghcr.io/semi-system/php-distroless-8.5-cli:latest` | `ghcr.io/semi-system/php-distroless-8.5-fpm:latest` |
+| 8.4 | Active support | `ghcr.io/semi-system/php-distroless-8.4-cli:latest` | `ghcr.io/semi-system/php-distroless-8.4-fpm:latest` |
+| 8.3 | Security fixes | `ghcr.io/semi-system/php-distroless-8.3-cli:latest` | `ghcr.io/semi-system/php-distroless-8.3-fpm:latest` |
+| 8.2 | Security fixes until 31 December 2026 | `ghcr.io/semi-system/php-distroless-8.2-cli:latest` | `ghcr.io/semi-system/php-distroless-8.2-fpm:latest` |
 
 PHP does not designate releases as LTS. The supported matrix follows the
 [upstream support calendar](https://www.php.net/supported-versions.php).
@@ -33,7 +33,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
-FROM ghcr.io/morningstar-sudo/php-distroless-8.5-cli:latest
+FROM ghcr.io/semi-system/php-distroless-8.5-cli:latest
 COPY --from=dependencies --chown=65532:65532 /app /app
 COPY --chown=65532:65532 . /app
 ENTRYPOINT ["php"]
@@ -48,7 +48,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
-FROM ghcr.io/morningstar-sudo/php-distroless-8.5-fpm:latest
+FROM ghcr.io/semi-system/php-distroless-8.5-fpm:latest
 COPY --from=dependencies --chown=65532:65532 /app /app
 COPY --chown=65532:65532 . /app
 ```
@@ -57,7 +57,7 @@ Run FPM with a read-only root filesystem and a writable temporary filesystem:
 
 ```bash
 docker run --rm --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
-  -p 9000:9000 ghcr.io/morningstar-sudo/php-distroless-8.5-fpm:latest
+  -p 9000:9000 ghcr.io/semi-system/php-distroless-8.5-fpm:latest
 ```
 
 ## Included extensions

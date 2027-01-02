@@ -101,7 +101,7 @@ ARG PHP_FLAVOR=cli
 
 LABEL org.opencontainers.image.title="PHP distroless" \
       org.opencontainers.image.description="Minimal Baseless PHP ${PHP_VERSION} ${PHP_FLAVOR} runtime" \
-      org.opencontainers.image.vendor="morningstar-sudo" \
+      org.opencontainers.image.vendor="semi-system" \
       org.opencontainers.image.source="https://github.com/semi-system/php-distroless"
 
 COPY --from=rootfs /rootfs/ /
